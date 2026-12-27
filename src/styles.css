@@ -414,37 +414,89 @@ textarea {
   position: relative;
   min-height: 100svh;
   display: grid;
-  align-items: end;
+  align-items: center;
   overflow: hidden;
   scroll-margin-top: var(--nav-h);
 }
 
+.hero-atmosphere,
 .hero-photo,
 .hero-veil {
   position: absolute;
   inset: 0;
 }
 
+.hero-atmosphere,
 .hero-photo {
   background:
-    url("/hero.jpg") 72% 42% / cover no-repeat;
-  transform: scale(1.04);
-  filter: saturate(0.86) contrast(1.08);
+    url("/covers/si-supieras.jpg") 70% 42% / cover no-repeat;
+  transform: scale(1.08);
+  filter: saturate(0.72) contrast(1.08) brightness(0.34);
 }
 
 .hero-veil {
   background:
-    radial-gradient(ellipse 70% 55% at 78% 28%, rgba(229, 199, 107, 0.16), transparent 58%),
-    linear-gradient(90deg, rgba(7, 7, 9, 0.92) 0%, rgba(7, 7, 9, 0.62) 42%, rgba(7, 7, 9, 0.18) 68%, rgba(7, 7, 9, 0.42) 100%),
-    linear-gradient(180deg, rgba(7, 7, 9, 0.28) 0%, transparent 28%, rgba(7, 7, 9, 0.55) 72%, #070709 100%);
+    radial-gradient(ellipse 55% 50% at 78% 32%, rgba(229, 199, 107, 0.18), transparent 58%),
+    linear-gradient(90deg, rgba(7, 7, 9, 0.94) 0%, rgba(7, 7, 9, 0.72) 46%, rgba(7, 7, 9, 0.28) 72%, rgba(7, 7, 9, 0.55) 100%),
+    linear-gradient(180deg, rgba(7, 7, 9, 0.35) 0%, transparent 26%, rgba(7, 7, 9, 0.62) 74%, #070709 100%);
+}
+
+.hero-stage {
+  position: relative;
+  z-index: 2;
+  width: min(var(--max), calc(100% - 2.6rem));
+  margin: 0 auto;
+  padding: 5.6rem 0 2.4rem;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 2.6rem;
+  align-items: center;
 }
 
 .hero-content {
   position: relative;
   z-index: 2;
-  width: min(var(--max), calc(100% - 2.6rem));
-  margin: 0 auto;
-  padding: 8.5rem 0 5.2rem;
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+
+.hero-portrait {
+  margin: 0;
+  padding: 0.75rem;
+  max-width: 400px;
+  justify-self: end;
+  border: 1px solid var(--gold);
+  background: #070709;
+  box-shadow:
+    0 0 0 10px rgba(7, 7, 9, 0.55),
+    0 30px 80px rgba(0, 0, 0, 0.55),
+    0 0 90px rgba(212, 175, 55, 0.12);
+}
+
+.hero-portrait img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.hero-portrait figcaption {
+  margin-top: 0.7rem;
+  color: var(--gold-soft);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.hero-epigraph,
+.poem-epigraph {
+  margin: 0 0 0.75rem;
+  color: var(--ivory);
+  font-family: var(--editorial);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.1vw, 1.65rem);
+  line-height: 1.35;
 }
 
 .eyebrow,
@@ -462,9 +514,9 @@ textarea {
   margin: 0;
   font-family: var(--display);
   font-weight: 500;
-  font-size: clamp(3.4rem, 9vw, 7.6rem);
-  line-height: 0.88;
-  letter-spacing: 0.16em;
+  font-size: clamp(3rem, 6.6vw, 5.8rem);
+  line-height: 0.9;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
@@ -496,7 +548,7 @@ textarea {
 
 .hero-lead {
   max-width: 34rem;
-  margin: 0 0 1.8rem;
+  margin: 0 0 1.25rem;
   color: var(--ivory-dim);
   font-family: var(--editorial);
   font-style: italic;
@@ -1229,10 +1281,196 @@ textarea {
 
 .poem-catalog {
   display: grid;
+  gap: 2.8rem;
   border-top: 1px solid var(--line);
-  max-height: 78vh;
+  max-height: none;
+  overflow: visible;
+  padding-right: 0;
+}
+
+.album-chapter {
+  padding-top: 1.6rem;
+}
+
+.album-chapter-head {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  gap: 1.3rem;
+  align-items: center;
+  margin-bottom: 0.6rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.album-chapter-head img {
+  width: 148px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--gold);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.album-chapter-head h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+}
+
+.album-chapter-head p {
+  margin: 0 0 0.55rem;
+  color: var(--ivory-dim);
+}
+
+.poem-album-link,
+.poem-entry h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.poem-entry h3 a:hover,
+.poem-album-link:hover {
+  color: var(--gold-soft);
+}
+
+.poem-listen-btn,
+.poem-share-btn {
+  min-height: 46px;
+}
+
+.backstage {
+  padding-top: 4.4rem;
+  padding-bottom: 4.4rem;
+}
+
+.backstage .section h2,
+.section.backstage h2 {
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+}
+
+.anchor-alias {
+  display: block;
+  height: 0;
+  overflow: hidden;
+}
+
+.share-dialog {
+  width: min(920px, calc(100% - 1.5rem));
+  border: 1px solid var(--line-strong);
+  background: #0b0b0e;
+  color: var(--ivory);
+  padding: 0;
+}
+
+.share-dialog::backdrop {
+  background: rgba(7, 7, 9, 0.78);
+}
+
+.share-dialog-card {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.3rem;
+}
+
+.share-dialog-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: start;
+}
+
+.share-dialog h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 1.6rem;
+}
+
+.share-dialog label {
+  display: grid;
+  gap: 0.3rem;
+  color: var(--ivory-dim);
+  font-size: 0.86rem;
+}
+
+.share-dialog select,
+.share-dialog textarea,
+.share-dialog input[type="text"],
+.share-dialog input[type="file"] {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--charcoal);
+  color: var(--ivory);
+  padding: 0.75rem 0.8rem;
+}
+
+.share-dialog-lead {
+  margin: 0;
+  color: var(--ivory-dim);
+  font-size: 0.95rem;
+}
+
+.share-text-mode {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.1rem;
+}
+
+.share-format {
+  display: flex;
+  gap: 1rem;
+}
+
+.share-preview-wrap {
+  display: grid;
+  place-items: center;
+  padding: 0.8rem;
+  background: #050506;
+  border: 1px solid var(--line);
+}
+
+.share-preview-wrap canvas {
+  width: min(100%, 420px);
+  height: auto;
+  background: #070709;
+}
+
+.share-song-meta {
+  margin: 0;
+  color: var(--ivory-dim);
+}
+
+.share-modes,
+.share-atelier {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.1rem;
+}
+
+.share-atelier {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.share-atelier[hidden],
+.share-format[hidden],
+#share-actions-social[hidden],
+#share-actions-atelier[hidden],
+#share-photo-source-wrap[hidden],
+#share-photo-upload-wrap[hidden],
+#share-dedication-wrap[hidden] {
+  display: none !important;
+}
+
+.share-dialog {
+  width: min(980px, calc(100% - 1.5rem));
+  max-height: calc(100svh - 2rem);
   overflow: auto;
-  padding-right: 0.4rem;
 }
 
 .poem-entry {
@@ -1959,8 +2197,27 @@ textarea {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .hero-photo {
+  .hero-photo,
+  .hero-atmosphere {
     background-position: 78% 30%;
+  }
+}
+
+@media (max-width: 1100px) {
+  .hero-stage,
+  .album-chapter-head,
+  .share-atelier {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stage {
+    padding-top: 6.2rem;
+    padding-bottom: 3.4rem;
+    gap: 2rem;
+  }
+
+  .hero-portrait {
+    max-width: 420px;
   }
 }
 
@@ -2001,6 +2258,9 @@ textarea {
   .grain,
   .site-header,
   .hero-photo,
+  .hero-atmosphere,
+  .hero-portrait,
+  .share-dialog,
   .hero-veil,
   .spotify-frame,
   .cinema,

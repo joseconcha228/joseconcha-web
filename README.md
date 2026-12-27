@@ -1,18 +1,17 @@
-# José Concha — Sitio Oficial y Dossier de Prensa
+# José Concha — Sitio Oficial, Poemas y Canciones
 
-Sitio oficial y EPK en español de Chile para el cantautor cristiano, músico y poeta José Concha (José Heraldo Concha Sanhueza), de Penco, Región del Biobío.
+Sitio oficial en español de Chile para el poeta, trovador y cantautor José Concha (José Heraldo Concha Sanhueza), de Penco, Región del Biobío.
+
+Cada poema es un arte, un trozo de alma hecho canción.
 
 ## Contenido
 
-- Portada cinematográfica con el nombre artístico y acceso a las 4 líneas, al dossier y a Spotify.
-- Cuatro líneas artísticas: poeta y trovador; rock, jazz, blues y poema; música cristiana; bodas y eventos.
-- Composición y venta de canciones, con catálogo de autor, encargos y consulta de licencias.
-- Dossier compacto para postulaciones a fondos públicos y festivales de la voz, con enlaces verificados.
-- Biografía, lanzamiento *Los Bienaventurados* (2026), discografía curada con filtros por género y presentaciones en vivo.
-- Poemario para regalar: letras oficiales de DistroKid, códigos QR escaneables hacia HyperFollow, dedicatoria, enlace compartible y libro imprimible.
-- Estudio de estampado para poleras y polerones con las portadas del catálogo, lámina imprimible y pedido por WhatsApp.
-- Álbum propio de poemas musicalizados: tracklist, carátula, valor referencial en CLP y cotización por WhatsApp.
-- Dossier oficial de prensa, postulaciones y contrataciones, con biografías copiables y versión imprimible.
+- Portada con la gráfica oficial de Spotify de *Si Supieras* y la invitación a escuchar.
+- Biografía, discografía con portadas oficiales y presentaciones en vivo.
+- Libro de poemas: todas las canciones reunidas álbum por álbum, con letra, enlace directo a la música, código QR, dedicatoria y libro imprimible.
+- Desde cada poema se puede compartir un extracto, crear o editar una frase propia para redes, o llevar esa frase a una polera, un vaso o un cuadro.
+- Ediciones con las portadas del catálogo y álbum propio de poemas musicalizados.
+- Tras bambalinas: prensa, postulaciones, escenarios, templos, matrimonios y Mi Boda Viva.
 - Mi Boda Viva: landing para novios, creador de QR, demo María y José, tienda de recuerdos y landing de auspiciadores.
 
 Los datos del catálogo, las cifras y los enlaces provienen de sus canales oficiales de YouTube, Spotify y DistroKid. No se incluyen premios, giras ni métricas no verificadas.

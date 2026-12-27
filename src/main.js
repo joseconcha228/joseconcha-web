@@ -222,7 +222,7 @@ function bookingText(form) {
   const formato = String(data.get("formato") || "").trim();
   const mensaje = String(data.get("mensaje") || "").trim();
   return [
-    "Hola José, te escribo desde tu sitio oficial, dossier y contrataciones.",
+    "Hola José, te escribo desde tu sitio oficial.",
     `Nombre o institución: ${nombre}`,
     `Tipo de fecha: ${tipo}`,
     `Formato de interés: ${formato}`,
@@ -238,7 +238,7 @@ bookingForm?.addEventListener("submit", (event) => {
   const channel = event.submitter?.getAttribute("data-channel") || "whatsapp";
   const text = bookingText(bookingForm);
   if (channel === "email") {
-    const subject = encodeURIComponent("Contratación / prensa — José Concha");
+    const subject = encodeURIComponent("José Concha — prensa o encuentro");
     window.location.href = `mailto:joseconcha228@gmail.com?subject=${subject}&body=${encodeURIComponent(text)}`;
     return;
   }
