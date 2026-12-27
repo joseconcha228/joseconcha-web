@@ -10,6 +10,7 @@ Sitio oficial y EPK en español de Chile para el cantautor cristiano, músico y 
 - Estudio de estampado para poleras y polerones con las portadas del catálogo, lámina imprimible y pedido por WhatsApp.
 - Álbum propio de poemas musicalizados: tracklist, carátula, valor referencial en CLP y cotización por WhatsApp.
 - Dossier oficial de prensa y contrataciones, con biografías copiables y versión imprimible.
+- Mi Boda Viva: landing para novios, creador de QR, demo María y José, tienda de recuerdos y landing de auspiciadores.
 
 Los datos del catálogo, las cifras y los enlaces provienen de sus canales oficiales de YouTube, Spotify y DistroKid. No se incluyen premios, giras ni métricas no verificadas.
 

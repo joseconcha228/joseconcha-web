@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Crear mi boda — Mi Boda Viva</title>
+    <meta name="description" content="Crea tu boda, genera el código único y el QR para que tus invitados suban fotos y videos." />
+    <meta name="theme-color" content="#8b1e3f" />
+    <link rel="canonical" href="https://joseconcha.cl/mibodaviva/crear" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/boda/styles.css" />
+  </head>
+  <body class="mbv">
+    <div id="mbv-header-root"></div>
+    <main id="contenido" class="mbv-section">
+      <div class="mbv-wrap mbv-grid mbv-grid-2" id="crear-layout">
+        <section class="mbv-card">
+          <p class="mbv-kicker">Crear mi boda</p>
+          <h1>Genera tu QR</h1>
+          <p class="mbv-muted">
+            Crear tu boda es súper fácil: completas los datos, generas el QR y lo compartes.
+            Tus invitados suben las fotos desde el celular al álbum en línea, sin perder ningún recuerdo.
+            Después puedes encargar álbumes impresos o digitales en la
+            <a href="/mibodaviva/tienda">tienda</a> o por WhatsApp al +56 9 8830 0774.
+          </p>
+          <form class="mbv-form" id="crear-form">
+            <label>Nombres de los novios <input name="names" required placeholder="María y José" autocomplete="name" /></label>
+            <label>Fecha de la boda <input name="date" type="date" required /></label>
+            <label>Iglesia / ceremonia <input name="church" required placeholder="Iglesia San José, Concepción" /></label>
+            <label>Salón / fiesta <input name="venue" required placeholder="Salón Los Canelos" /></label>
+            <label>Ciudad <input name="city" required placeholder="Concepción" /></label>
+            <label>WhatsApp de los novios <input name="whatsapp" required placeholder="+56 9 1234 5678" inputmode="tel" /></label>
+            <button class="mbv-btn mbv-btn-gold" type="submit">Crear boda y generar QR</button>
+          </form>
+          <p class="mbv-status" id="crear-status" role="status"></p>
+        </section>
+
+        <section class="mbv-card mbv-invite" id="crear-result" hidden>
+          <p class="mbv-kicker">Invitación lista</p>
+          <h2 id="invite-names">María y José</h2>
+          <p id="invite-meta"></p>
+          <p><strong id="invite-code">MARIA-JOSE-2027</strong></p>
+          <div class="mbv-qr" id="invite-qr"></div>
+          <p><a id="invite-url" href="#"></a></p>
+          <div class="mbv-actions" style="justify-content:center">
+            <button class="mbv-btn mbv-btn-burgundy" type="button" id="download-qr">Descargar QR PNG</button>
+            <button class="mbv-btn" type="button" id="copy-link">Copiar enlace</button>
+            <a class="mbv-btn mbv-btn-gold" id="share-wa" href="#" target="_blank" rel="noopener noreferrer">Compartir por WhatsApp</a>
+            <a class="mbv-btn" href="/mibodaviva/maria-y-jose">Ver demo en vivo</a>
+          </div>
+          <p class="mbv-status" id="invite-status" role="status"></p>
+        </section>
+      </div>
+    </main>
+    <div id="mbv-footer-root"></div>
+    <script type="module" src="/src/boda/crear.js"></script>
+  </body>
+</html>

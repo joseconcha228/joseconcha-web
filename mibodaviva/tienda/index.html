@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tienda de recuerdos — Mi Boda Viva</title>
+    <meta name="description" content="Fotos impresas, álbum, DVD, pendrive y cuadro. Lo físico siempre se cobra aparte, con despacho a domicilio." />
+    <meta name="theme-color" content="#8b1e3f" />
+    <link rel="canonical" href="https://joseconcha.cl/mibodaviva/tienda" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/boda/styles.css" />
+  </head>
+  <body class="mbv">
+    <div id="mbv-header-root"></div>
+    <main id="contenido" class="mbv-section">
+      <div class="mbv-wrap">
+        <p class="mbv-kicker">Tienda física</p>
+        <h1>Recuerdos para llevar a casa</h1>
+        <p>
+          El álbum en línea con QR guarda las fotos de los invitados en tiempo real.
+          Aquí encargan álbumes impresos o digitales directo con José, con despacho a domicilio
+          o por WhatsApp al <a href="https://wa.me/56988300774">+56 9 8830 0774</a>.
+        </p>
+        <p>Lo físico siempre se cobra aparte. Elige solo tus fotos favoritas y recíbelas con despacho a domicilio.</p>
+        <div class="mbv-grid mbv-grid-2" id="store-grid"></div>
+
+        <section class="mbv-card" style="margin-top:1.4rem">
+          <h2>Tu pedido</h2>
+          <div id="cart-lines"></div>
+          <form class="mbv-form" id="order-form">
+            <label>Código de la boda (opcional) <input name="code" placeholder="MARIA-JOSE-2027" /></label>
+            <label>Ciudad de despacho <input name="city" required placeholder="Concepción" /></label>
+            <label>Dirección <input name="address" required placeholder="Calle, número, depto" /></label>
+            <button class="mbv-btn mbv-btn-gold" type="submit">Pedir por WhatsApp</button>
+          </form>
+          <p class="mbv-status" id="order-status" role="status"></p>
+        </section>
+      </div>
+    </main>
+    <div class="mbv-cart-bar">
+      <div class="mbv-wrap" style="display:flex;justify-content:space-between;gap:1rem;align-items:center">
+        <strong id="cart-total">Total $0</strong>
+        <a class="mbv-btn mbv-btn-gold" href="#order-form">Ir al pedido</a>
+      </div>
+    </div>
+    <div id="mbv-footer-root"></div>
+    <script type="module" src="/src/boda/tienda.js"></script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "include": ["/mibodaviva/*"],
+  "exclude": [
+    "/mibodaviva",
+    "/mibodaviva/",
+    "/mibodaviva/crear",
+    "/mibodaviva/crear/",
+    "/mibodaviva/maria-y-jose",
+    "/mibodaviva/maria-y-jose/",
+    "/mibodaviva/tienda",
+    "/mibodaviva/tienda/",
+    "/mibodaviva/ver",
+    "/mibodaviva/ver/"
+  ]
+}

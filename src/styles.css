@@ -911,6 +911,43 @@ textarea {
   color: var(--ivory-dim);
 }
 
+.wedding-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+}
+
+.wedding-card {
+  padding: 1.5rem 1.4rem 1.4rem;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 100% 0, rgba(212, 175, 55, 0.1), transparent 46%),
+    var(--charcoal);
+}
+
+.wedding-card h3 {
+  margin: 0 0 0.7rem;
+  font-family: var(--editorial);
+  font-weight: 500;
+  font-size: 1.7rem;
+  color: var(--gold-soft);
+}
+
+.wedding-card p {
+  margin: 0 0 1.1rem;
+  color: var(--ivory-dim);
+}
+
+.wedding-combo {
+  margin: 1.5rem 0 0;
+  color: var(--ivory-dim);
+}
+
+.wedding-combo strong {
+  color: var(--gold-soft);
+  font-weight: 500;
+}
+
 .contact-layout {
   grid-template-columns: 0.9fr 1.1fr;
 }
@@ -1675,6 +1712,7 @@ textarea {
   .cinema,
   .dossier-bios,
   .format-row,
+  .wedding-options,
   .contact-layout,
   .disco-grid,
   .figures,

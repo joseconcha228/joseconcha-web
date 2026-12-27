@@ -1,1 +1,9 @@
-/* /index.html 200
+# Pretty URLs without trailing slash redirect to the directory index.
+# Created wedding slugs are served by functions/mibodaviva/[slug].js.
+
+/mibodaviva  /mibodaviva/  308
+/mibodaviva/crear  /mibodaviva/crear/  308
+/mibodaviva/maria-y-jose  /mibodaviva/maria-y-jose/  308
+/mibodaviva/tienda  /mibodaviva/tienda/  308
+/mibodaviva/ver  /mibodaviva/ver/  308
+/auspiciadores  /auspiciadores/  308
