@@ -588,7 +588,7 @@
             <p class="section-lead">
               Todas las canciones reunidas en un solo libro, ordenadas álbum por álbum.
               Cada poema muestra su letra, abre su música y conserva el código QR para imprimir o regalar.
-              Desde cada poema puedes compartir un extracto, crear una frase para redes, o llevar el verso a una polera, un vaso o un cuadro.
+              Desde cada poema puedes compartir un extracto, crear una frase para redes, o llevar el verso a una polera con talla, estampado, sello de autor y QR de la canción, o a un vaso o un cuadro.
               Elige las piezas, escribe la dedicatoria y arma un libro para imprimir o enviar.
             </p>
           </div>
@@ -755,13 +755,13 @@
             <p class="section-kicker">Ediciones</p>
             <h2>Portadas para llevar y guardar</h2>
             <p class="section-lead">
-              Las gráficas de los álbumes, para estampar o para armar un álbum propio de poemas musicalizados.
-              Desde el libro de poemas también puedes compartir un extracto, crear una frase para redes, o llevar el verso a una polera, un vaso o un cuadro.
+              Las gráficas de los álbumes, para estampar en polera con talla, frente o espalda, sello de autor y QR de la canción.
+              También puedes armar un álbum por género, al estilo de las listas de Spotify, o una selección propia de poemas musicalizados.
             </p>
           </div>
           <div class="tienda-tabs no-print" role="tablist" aria-label="Tienda y ediciones">
             <button class="filter-btn" type="button" data-tienda-tab="estampado" aria-pressed="true">Merch y estampado</button>
-            <button class="filter-btn" type="button" data-tienda-tab="album" aria-pressed="false">Álbum Propio · Poemas Musicalizados</button>
+            <button class="filter-btn" type="button" data-tienda-tab="album" aria-pressed="false">Álbumes · género y colección</button>
           </div>
           <div id="panel-estampado">
           <div class="merch-layout">
@@ -787,10 +787,11 @@
                   </select>
                 </label>
                 <label>
-                  Ubicación del estampado
+                  Estampado
                   <select data-merch="placement">
                     <option value="frente">Frente</option>
                     <option value="espalda">Espalda</option>
+                    <option value="ambos">Frente y espalda</option>
                   </select>
                 </label>
                 <label>
@@ -805,7 +806,11 @@
                 </label>
                 <label class="poem-toggle">
                   <input type="checkbox" data-merch="signature" checked />
-                  <span>Firma JOSÉ CONCHA</span>
+                  <span>Sello JC · José Concha</span>
+                </label>
+                <label class="poem-toggle">
+                  <input type="checkbox" data-merch="songQr" checked />
+                  <span>QR de la canción</span>
                 </label>
               </div>
               <div class="merch-stage" id="merch-stage"></div>
@@ -820,19 +825,23 @@
 
           <div id="panel-album" hidden>
             <div class="section-head">
-              <p class="section-kicker">Álbum Propio · Poemas Musicalizados</p>
-              <h2>Crea e imprime tu álbum</h2>
+              <p class="section-kicker">Álbumes de colección · Poemas Musicalizados</p>
+              <h2>Arma un álbum listo para encargar</h2>
               <p class="section-lead">
-                Lanzadera de poemas musicalizados. Imprime un álbum existente o arma una selección propia
-                con obras verificadas del catálogo.
+                Elige una edición por género inspirada en las listas de Spotify, imprime un álbum existente
+                o arma una selección propia con obras verificadas del catálogo.
               </p>
             </div>
             <div class="tienda-tabs" role="group" aria-label="Modo del álbum">
-              <button class="filter-btn" type="button" data-album-mode="existente" aria-pressed="true">Imprimir un álbum existente</button>
+              <button class="filter-btn" type="button" data-album-mode="genero" aria-pressed="true">Álbumes por género</button>
+              <button class="filter-btn" type="button" data-album-mode="existente" aria-pressed="false">Imprimir un álbum existente</button>
               <button class="filter-btn" type="button" data-album-mode="propio" aria-pressed="false">Armar un Álbum Propio</button>
             </div>
+            <div class="genre-edition-grid" id="album-genre-grid" role="group" aria-label="Ediciones por género"></div>
             <div class="album-layout">
               <div class="album-controls">
+                <p class="genre-edition-note" id="album-genre-note" hidden></p>
+                <p class="genre-edition-links" id="album-genre-links" hidden></p>
                 <label id="album-existing">
                   Álbum existente
                   <select id="album-existing-select">
@@ -882,6 +891,7 @@
                 <div class="cta-row no-print">
                   <button class="btn btn-gold" type="button" id="print-album">Imprimir / Guardar Carátula y Tracklist (PDF)</button>
                   <button class="btn" type="button" id="quote-album">Mandar a Imprimir / Cotizar por WhatsApp</button>
+                  <button class="btn btn-gold" type="button" id="order-genre-album">Encargar álbum por WhatsApp</button>
                 </div>
                 <p class="copy-status" id="album-status" role="status" aria-live="polite"></p>
               </div>
@@ -1463,6 +1473,32 @@
               <option value="obsidiana">Negro obsidiana</option>
               <option value="marfil">Marfil</option>
             </select>
+          </label>
+          <label id="share-size-wrap" hidden>
+            Talla
+            <select id="share-size">
+              <option>S</option>
+              <option selected>M</option>
+              <option>L</option>
+              <option>XL</option>
+              <option>XXL</option>
+            </select>
+          </label>
+          <label id="share-placement-wrap" hidden>
+            Estampado
+            <select id="share-placement">
+              <option value="frente">Frente</option>
+              <option value="espalda">Espalda</option>
+              <option value="ambos">Frente y espalda</option>
+            </select>
+          </label>
+          <label class="poem-toggle" id="share-seal-wrap" hidden>
+            <input type="checkbox" id="share-seal" checked />
+            <span>Sello JC · José Concha</span>
+          </label>
+          <label class="poem-toggle" id="share-qr-wrap" hidden>
+            <input type="checkbox" id="share-song-qr" checked />
+            <span>QR de la canción</span>
           </label>
           <label id="share-photo-source-wrap" hidden>
             Imagen del cuadro
