@@ -428,8 +428,8 @@ textarea {
 .hero-photo {
   background:
     url("/hero.jpg") 72% 42% / cover no-repeat;
-  transform: scale(1.04);
-  filter: saturate(0.86) contrast(1.08);
+  transform: scale(1.03);
+  filter: saturate(0.92) contrast(1.06);
 }
 
 .hero-veil {
@@ -495,13 +495,30 @@ textarea {
 }
 
 .hero-lead {
-  max-width: 34rem;
+  max-width: 36rem;
   margin: 0 0 1.8rem;
   color: var(--ivory-dim);
   font-family: var(--editorial);
   font-style: italic;
-  font-size: 1.2rem;
-  line-height: 1.45;
+  font-size: 1.22rem;
+  line-height: 1.5;
+}
+
+.section-backstage {
+  padding-top: 4.6rem;
+  padding-bottom: 4.6rem;
+}
+
+.section-backstage .section-head {
+  max-width: 40rem;
+}
+
+.section-backstage h2 {
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+}
+
+#bambalinas {
+  padding-bottom: 2.4rem;
 }
 
 .cta-row {
@@ -1912,6 +1929,16 @@ textarea {
     padding: 6.5rem 0 3.4rem;
   }
 
+  .hero-photo {
+    background-position: 78% 18%;
+  }
+
+  .hero-veil {
+    background:
+      linear-gradient(180deg, rgba(7, 7, 9, 0.18) 0%, transparent 24%, rgba(7, 7, 9, 0.42) 58%, rgba(7, 7, 9, 0.88) 82%, #070709 100%),
+      linear-gradient(90deg, rgba(7, 7, 9, 0.42) 0%, rgba(7, 7, 9, 0.16) 46%, rgba(7, 7, 9, 0.08) 100%);
+  }
+
   .hero h1 {
     letter-spacing: 0.1em;
     font-size: clamp(2.7rem, 14vw, 4.2rem);
@@ -1960,7 +1987,7 @@ textarea {
   }
 
   .hero-photo {
-    background-position: 78% 30%;
+    background-position: 80% 16%;
   }
 }
 
