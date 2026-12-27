@@ -1,1 +1,19 @@
-/* /index.html 200
+# Musician homepage stays at /
+/  /index.html  200
+
+# Mi Boda Viva — pretty URLs with and without trailing slash
+/mibodaviva  /mibodaviva/index.html  200
+/mibodaviva/  /mibodaviva/index.html  200
+/mibodaviva/crear  /mibodaviva/crear/index.html  200
+/mibodaviva/crear/  /mibodaviva/crear/index.html  200
+/mibodaviva/maria-y-jose  /mibodaviva/maria-y-jose/index.html  200
+/mibodaviva/maria-y-jose/  /mibodaviva/maria-y-jose/index.html  200
+/mibodaviva/tienda  /mibodaviva/tienda/index.html  200
+/mibodaviva/tienda/  /mibodaviva/tienda/index.html  200
+/mibodaviva/ver  /mibodaviva/ver/index.html  200
+/mibodaviva/ver/  /mibodaviva/ver/index.html  200
+/auspiciadores  /auspiciadores/index.html  200
+/auspiciadores/  /auspiciadores/index.html  200
+
+# Invitaciones creadas: /mibodaviva/<slug>
+/mibodaviva/*  /mibodaviva/ver/index.html  200

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>María y José — Demo Mi Boda Viva</title>
+    <meta name="description" content="Demo de boda: invitación QR, RSVP, muro por desafíos, álbum, transmisión en vivo y panel de novios." />
+    <meta name="theme-color" content="#8b1e3f" />
+    <link rel="canonical" href="https://joseconcha.cl/mibodaviva/maria-y-jose" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/boda/styles.css" />
+  </head>
+  <body class="mbv">
+    <div id="mbv-header-root"></div>
+    <main id="contenido">
+      <section class="mbv-hero">
+        <div class="mbv-wrap">
+          <p class="mbv-kicker">Demo de ejemplo</p>
+          <h1>María y José</h1>
+          <p>Sábado 14 de Marzo 2027 · Iglesia San José, Concepción · Salón Los Canelos</p>
+          <p>Código único: <strong>MARIA-JOSE-2027</strong></p>
+        </div>
+      </section>
+
+      <section class="mbv-section">
+        <div class="mbv-wrap mbv-grid mbv-grid-2">
+          <article class="mbv-card mbv-invite">
+            <p class="mbv-kicker">Invitación digital</p>
+            <h2>María &amp; José</h2>
+            <p>Sábado 14 de Marzo 2027</p>
+            <p>Iglesia San José, Concepción</p>
+            <p>Salón Los Canelos</p>
+            <div class="mbv-qr" id="demo-qr"></div>
+            <p>Escanea para abrir esta boda</p>
+            <p><a href="https://joseconcha.cl/mibodaviva/maria-y-jose">joseconcha.cl/mibodaviva/maria-y-jose</a></p>
+          </article>
+
+          <article class="mbv-card">
+            <p class="mbv-kicker">RSVP</p>
+            <h2>Confirmar asistencia</h2>
+            <form class="mbv-form" id="rsvp-form">
+              <label>Nombre <input name="nombre" required autocomplete="name" /></label>
+              <label>Asistencia
+                <select name="asistencia" required>
+                  <option value="iglesia-fiesta">Sí voy a iglesia y fiesta</option>
+                  <option value="solo-iglesia">Solo iglesia</option>
+                  <option value="no-puedo">No puedo, veo en vivo</option>
+                </select>
+              </label>
+              <label>Acompañantes <input name="acompanantes" type="number" min="0" max="12" value="0" /></label>
+              <label>Menú
+                <select name="menu">
+                  <option>Menú normal</option>
+                  <option>Vegetariano</option>
+                  <option>Vegano</option>
+                  <option>Infantil</option>
+                </select>
+              </label>
+              <label>Alergias / restricciones <input name="alergias" placeholder="Opcional" /></label>
+              <button class="mbv-btn mbv-btn-gold" type="submit">Confirmar asistencia</button>
+            </form>
+            <p class="mbv-status" id="rsvp-status" role="status"></p>
+            <div class="mbv-counters" id="rsvp-counters"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="mbv-section">
+        <div class="mbv-wrap">
+          <p class="mbv-kicker">Desafíos obligatorios</p>
+          <h2>Los 7 momentos de la boda</h2>
+          <div class="mbv-challenges" id="challenge-list"></div>
+        </div>
+      </section>
+
+      <section class="mbv-section" id="muro">
+        <div class="mbv-wrap">
+          <div class="mbv-tabs" role="tablist" aria-label="Vistas de la boda">
+            <button type="button" data-view="muro" aria-pressed="true">Muro</button>
+            <button type="button" data-view="album" aria-pressed="false">Álbum</button>
+            <button type="button" data-view="video" aria-pressed="false">Video resumen</button>
+            <button type="button" data-view="vivo" aria-pressed="false">En vivo</button>
+            <button type="button" data-view="admin" aria-pressed="false">Acceso Novios / Admin</button>
+          </div>
+
+          <div class="mbv-panel" id="view-muro">
+            <div class="mbv-actions" style="justify-content:center;margin-bottom:1rem">
+              <button class="mbv-btn mbv-btn-gold" type="button" id="open-upload">Subir foto o video</button>
+            </div>
+            <div class="mbv-feed" id="feed"></div>
+          </div>
+
+          <div class="mbv-panel" id="view-album" hidden>
+            <h2>Álbum online por desafío</h2>
+            <div class="mbv-album" id="album"></div>
+          </div>
+
+          <div class="mbv-panel" id="view-video" hidden>
+            <article class="mbv-card">
+              <h2>Video resumen automático</h2>
+              <p>Vista previa del resumen con los mejores momentos de cada desafío.</p>
+              <div class="mbv-video-preview">
+                <div>
+                  <div class="mbv-video-stage"><img id="summary-frame" alt="Fotograma del video resumen" /></div>
+                  <p id="summary-caption">Armando el resumen de María y José…</p>
+                  <button class="mbv-btn mbv-btn-gold" type="button" id="play-summary">Reproducir vista previa</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="mbv-panel" id="view-vivo" hidden>
+            <article class="mbv-live">
+              <span class="mbv-live-badge">EN VIVO</span>
+              <div>
+                <h2>Transmisión para quien no puede ir</h2>
+                <p>Familia y amigos siguen la ceremonia y la fiesta desde cualquier ciudad.</p>
+                <p>Demo: Iglesia San José y Salón Los Canelos · 14 de marzo 2027</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="mbv-panel" id="view-admin" hidden>
+            <article class="mbv-card" id="admin-lock">
+              <h2>Acceso Novios / Admin</h2>
+              <p>PIN de prueba para esta demo: <strong>2027</strong></p>
+              <form class="mbv-form" id="admin-form">
+                <label>PIN <input name="pin" inputmode="numeric" required /></label>
+                <button class="mbv-btn mbv-btn-burgundy" type="submit">Entrar</button>
+              </form>
+              <p class="mbv-status" id="admin-status" role="status"></p>
+            </article>
+            <div id="admin-panel" hidden>
+              <article class="mbv-card">
+                <h2>Confirmados RSVP</h2>
+                <div id="admin-totals"></div>
+                <div class="mbv-challenges" id="admin-rsvp-table"></div>
+                <div class="mbv-actions">
+                  <button class="mbv-btn mbv-btn-burgundy" type="button" id="export-csv">Exportar CSV</button>
+                </div>
+              </article>
+              <article class="mbv-card" style="margin-top:1rem">
+                <h2>Moderar fotos y videos</h2>
+                <div id="admin-posts"></div>
+              </article>
+              <article class="mbv-card" style="margin-top:1rem">
+                <h2>Descargar todo</h2>
+                <p>Gratis 30 días en alta calidad: álbum PDF + video resumen + ZIP con originales.</p>
+                <div class="mbv-actions">
+                  <button class="mbv-btn mbv-btn-gold" type="button" id="download-all">Descargar resumen y CSV</button>
+                </div>
+                <p>Mantención opcional de originales:</p>
+                <div class="mbv-actions">
+                  <button class="mbv-btn" type="button" data-plan="100">Mantener 100 GB · $9.990/mes</button>
+                  <button class="mbv-btn" type="button" data-plan="200">Mantener 200 GB · $14.990/mes</button>
+                </div>
+                <p class="mbv-status" id="download-status" role="status"></p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mbv-section">
+        <div class="mbv-wrap mbv-grid mbv-grid-3">
+          <article class="mbv-card">
+            <h2>30 días gratis</h2>
+            <p>Descarga en alta calidad el álbum PDF, el video resumen y el ZIP con fotos y videos originales.</p>
+          </article>
+          <article class="mbv-card">
+            <h2>Mantención</h2>
+            <p>$9.990 / mes por 100 GB · $14.990 / mes por 200 GB. Si no pagan, la boda no se borra: queda en calidad normal.</p>
+          </article>
+          <article class="mbv-card">
+            <h2>Recuerdos físicos</h2>
+            <p>Fotos, álbum, DVD, pendrive y cuadro se cobran aparte.</p>
+            <a class="mbv-btn mbv-btn-burgundy" href="/mibodaviva/tienda">Ir a la tienda</a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div class="mbv-modal" id="upload-modal" hidden>
+      <div class="mbv-modal-card">
+        <h2>Subir foto o video</h2>
+        <form class="mbv-form" id="upload-form">
+          <label>Tu nombre <input name="guest" required /></label>
+          <label>Desafío
+            <select name="challengeId" id="upload-challenge"></select>
+          </label>
+          <label>Foto o video
+            <input name="file" type="file" accept="image/*,video/*" required />
+          </label>
+          <label>Mensaje <textarea name="caption" rows="3" placeholder="Cuéntanos este momento"></textarea></label>
+          <div class="mbv-actions">
+            <button class="mbv-btn mbv-btn-gold" type="submit">Publicar en el muro</button>
+            <button class="mbv-btn" type="button" id="close-upload">Cerrar</button>
+          </div>
+        </form>
+        <p class="mbv-status" id="upload-status" role="status"></p>
+      </div>
+    </div>
+
+    <div id="mbv-footer-root"></div>
+    <script type="module" src="/src/boda/demo.js"></script>
+  </body>
+</html>

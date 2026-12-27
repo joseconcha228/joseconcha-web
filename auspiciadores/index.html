@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Auspiciadores — Mi Boda Viva</title>
+    <meta
+      name="description"
+      content="Anuncia en las bodas de tu ciudad. Los novios crean su boda gratis, tú pagas el auspicio. Llega a 150 invitados por boda."
+    />
+    <meta name="theme-color" content="#8b1e3f" />
+    <link rel="canonical" href="https://joseconcha.cl/auspiciadores" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/boda/styles.css" />
+  </head>
+  <body class="mbv">
+    <div id="mbv-header-root"></div>
+    <main id="contenido">
+      <section class="mbv-hero">
+        <div class="mbv-wrap">
+          <p class="mbv-kicker">Para comercios</p>
+          <h1>Anuncia en las bodas de tu ciudad.</h1>
+          <p>Los novios crean su boda gratis, tú pagas el auspicio. Llega a 150 invitados por boda, en el momento exacto de compra.</p>
+        </div>
+      </section>
+
+      <section class="mbv-section">
+        <div class="mbv-wrap">
+          <h2>Rubros</h2>
+          <div class="mbv-pills" id="rubros"></div>
+        </div>
+      </section>
+
+      <section class="mbv-section">
+        <div class="mbv-wrap">
+          <h2>Planes de auspicio</h2>
+          <div class="mbv-grid mbv-grid-3" id="planes"></div>
+        </div>
+      </section>
+
+      <section class="mbv-section">
+        <div class="mbv-wrap mbv-card">
+          <h2>Quiero auspiciar</h2>
+          <form class="mbv-form" id="sponsor-form">
+            <label>Nombre comercio <input name="comercio" required /></label>
+            <label>Rubro
+              <select name="rubro" id="rubro-select" required></select>
+            </label>
+            <label>Ciudad <input name="ciudad" required /></label>
+            <label>WhatsApp <input name="whatsapp" required inputmode="tel" /></label>
+            <label>Plan
+              <select name="plan" id="plan-select" required></select>
+            </label>
+            <button class="mbv-btn mbv-btn-gold" type="submit">Enviar por WhatsApp</button>
+          </form>
+          <p class="mbv-status" id="sponsor-status" role="status"></p>
+        </div>
+      </section>
+    </main>
+    <div id="mbv-footer-root"></div>
+    <script type="module" src="/src/boda/auspiciadores.js"></script>
+  </body>
+</html>

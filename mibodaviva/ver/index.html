@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tu boda — Mi Boda Viva</title>
+    <meta name="description" content="Invitación digital de Mi Boda Viva." />
+    <meta name="theme-color" content="#8b1e3f" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/boda/styles.css" />
+  </head>
+  <body class="mbv">
+    <div id="mbv-header-root"></div>
+    <main id="contenido" class="mbv-section">
+      <div class="mbv-wrap">
+        <article class="mbv-card mbv-invite" id="wedding-card">
+          <p class="mbv-kicker">Invitación digital</p>
+          <h1 id="wedding-names">Tu boda</h1>
+          <p id="wedding-meta"></p>
+          <p><strong id="wedding-code"></strong></p>
+          <div class="mbv-qr" id="wedding-qr"></div>
+          <p id="wedding-url"></p>
+          <div class="mbv-actions" style="justify-content:center">
+            <a class="mbv-btn mbv-btn-gold" href="/mibodaviva/maria-y-jose">Abrir demo completa</a>
+            <a class="mbv-btn" href="/mibodaviva/crear">Crear otra boda</a>
+          </div>
+        </article>
+        <p class="mbv-status" id="wedding-status" role="status"></p>
+      </div>
+    </main>
+    <div id="mbv-footer-root"></div>
+    <script type="module" src="/src/boda/ver.js"></script>
+  </body>
+</html>
