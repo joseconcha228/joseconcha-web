@@ -6,8 +6,9 @@ Cada poema es un arte, un trozo de alma hecho canción.
 
 ## Contenido
 
-- Portada con la gráfica oficial de Spotify de *Si Supieras* y la invitación a escuchar.
-- Biografía, discografía con portadas oficiales y presentaciones en vivo.
+- Portada con el retrato editorial de José en traje negro, el nombre y las gráficas oficiales de Spotify.
+- Biografía con fotografías de la bahía de Penco, discografía en muro de portadas oficiales y el banner de *Ante tus ojos*.
+- En discografía y en el libro de poemas, *Los Bienaventurados* usa la portada oficial de *El Sermón del Monte*.
 - Libro de poemas: todas las canciones reunidas álbum por álbum, con letra, enlace directo a la música, código QR, dedicatoria y libro imprimible.
 - Desde cada poema se puede compartir un extracto, crear o editar una frase propia para redes, o llevar esa frase a una polera, un vaso o un cuadro.
 - Ediciones con las portadas del catálogo y álbum propio de poemas musicalizados.
