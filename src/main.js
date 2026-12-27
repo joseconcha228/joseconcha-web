@@ -48,7 +48,12 @@ const playlist = document.getElementById("playlist");
 const videoFrame = document.getElementById("video-frame");
 const nowPlaying = document.getElementById("now-playing");
 const printButton = document.getElementById("print-dossier");
+const printDossierCard = document.getElementById("print-dossier-card");
+const copyDossierLink = document.getElementById("copy-dossier-link");
+const dossierCopyStatus = document.getElementById("dossier-copy-status");
 const bookingForm = document.getElementById("booking-form");
+let kindFilter = "todos";
+let genreFilter = "todos";
 
 let currentVideo = videos[0];
 
@@ -79,16 +84,56 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
   });
 });
 
+function applyDiscoFilters() {
+  document.querySelectorAll("#disco-grid .disco-card").forEach((card) => {
+    const kindOk = kindFilter === "todos" || card.getAttribute("data-kind") === kindFilter;
+    const genres = (card.getAttribute("data-genre") || "").split(/\s+/).filter(Boolean);
+    const genreOk = genreFilter === "todos" || genres.includes(genreFilter);
+    card.hidden = !(kindOk && genreOk);
+  });
+}
+
 document.querySelectorAll("[data-filter]").forEach((button) => {
   button.addEventListener("click", () => {
-    const filter = button.getAttribute("data-filter");
+    kindFilter = button.getAttribute("data-filter") || "todos";
     document.querySelectorAll("[data-filter]").forEach((item) => {
       item.setAttribute("aria-pressed", String(item === button));
     });
-    document.querySelectorAll("#disco-grid .disco-card").forEach((card) => {
-      const show = filter === "todos" || card.getAttribute("data-kind") === filter;
-      card.hidden = !show;
+    applyDiscoFilters();
+  });
+});
+
+document.querySelectorAll("[data-genre-filter]").forEach((button) => {
+  button.addEventListener("click", () => {
+    genreFilter = button.getAttribute("data-genre-filter") || "todos";
+    document.querySelectorAll("[data-genre-filter]").forEach((item) => {
+      item.setAttribute("aria-pressed", String(item === button));
     });
+    applyDiscoFilters();
+  });
+});
+
+const facetTargets = {
+  poeta: "poeta",
+  catalogo: "discografia",
+  espiritual: "espiritual",
+  bodas: "eventos",
+};
+
+function markFacet(name) {
+  document.querySelectorAll("[data-facet]").forEach((tab) => {
+    const active = tab.getAttribute("data-facet") === name;
+    tab.setAttribute("aria-selected", String(active));
+  });
+}
+
+document.querySelectorAll("[data-facet]").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const name = tab.getAttribute("data-facet");
+    const targetId = facetTargets[name];
+    const target = targetId ? document.getElementById(targetId) : null;
+    markFacet(name);
+    target?.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 });
 
@@ -143,9 +188,26 @@ function playCurrent() {
 document.getElementById("video-play")?.addEventListener("click", playCurrent);
 renderPlaylist();
 
-printButton?.addEventListener("click", () => {
+function printDossier() {
   document.body.dataset.print = "dossier";
   window.print();
+}
+
+printButton?.addEventListener("click", printDossier);
+printDossierCard?.addEventListener("click", printDossier);
+
+copyDossierLink?.addEventListener("click", async () => {
+  const url = "https://www.joseconcha.cl/#dossier";
+  try {
+    await navigator.clipboard.writeText(url);
+    if (dossierCopyStatus) {
+      dossierCopyStatus.textContent = "Enlace copiado. Ya puedes pegarlo en una postulación o festival.";
+    }
+  } catch {
+    if (dossierCopyStatus) {
+      dossierCopyStatus.textContent = "Copia este enlace: https://www.joseconcha.cl/#dossier";
+    }
+  }
 });
 
 window.addEventListener("afterprint", () => {
@@ -159,7 +221,7 @@ function bookingText(form) {
   const formato = String(data.get("formato") || "").trim();
   const mensaje = String(data.get("mensaje") || "").trim();
   return [
-    "Hola José, te escribo desde tu sitio oficial y dossier de prensa.",
+    "Hola José, te escribo desde tu sitio oficial, dossier y contrataciones.",
     `Nombre o institución: ${nombre}`,
     `Tipo de fecha: ${tipo}`,
     `Formato de interés: ${formato}`,

@@ -260,8 +260,150 @@ textarea {
   fill: currentColor;
 }
 
-.nav-social-item {
+.nav-social-item,
+.nav-more-item {
   display: none;
+}
+
+.facet-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.1rem;
+  margin: 0 0 1.8rem;
+}
+
+.facet-tab {
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  padding: 0.4rem 0.1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+
+.facet-tab[aria-selected="true"] {
+  color: var(--gold-soft);
+  border-bottom-color: var(--gold);
+}
+
+.facet-grid,
+.compose-grid,
+.line-layout {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.facet-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.compose-grid,
+.line-layout {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.line-layout {
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 1.6rem;
+}
+
+.facet-card,
+.compose-card,
+.line-panel,
+.grant-card {
+  padding: 1.45rem 1.3rem 1.35rem;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 100% 0, rgba(212, 175, 55, 0.1), transparent 46%),
+    var(--charcoal);
+}
+
+.facet-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.facet-card:hover,
+.facet-card:focus-visible {
+  border-color: var(--line-strong);
+  color: inherit;
+}
+
+.facet-card h3,
+.compose-card h3,
+.line-panel h3,
+.grant-card h3 {
+  margin: 0 0 0.7rem;
+  font-family: var(--editorial);
+  font-weight: 500;
+  font-size: 1.55rem;
+  color: var(--gold-soft);
+}
+
+.facet-card p,
+.compose-card p,
+.line-panel p,
+.grant-card p,
+.facet-note {
+  margin: 0 0 1rem;
+  color: var(--ivory-dim);
+}
+
+.facet-go {
+  margin-top: auto;
+  color: var(--gold-soft);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.facet-note {
+  margin: 1.5rem 0 0;
+}
+
+.line-panel .live-list {
+  margin-top: 0.4rem;
+}
+
+.compose-card .btn {
+  margin-top: 0.2rem;
+}
+
+.catalog-cta {
+  margin: -0.4rem 0 1.6rem;
+}
+
+.grant-card {
+  margin: 0 0 2.2rem;
+}
+
+.grant-lines {
+  margin: 0 0 1rem;
+  padding-left: 1.15rem;
+  color: var(--ivory-dim);
+}
+
+.grant-lines li + li {
+  margin-top: 0.45rem;
+}
+
+.grant-lines strong {
+  color: var(--gold-soft);
+  font-weight: 500;
+}
+
+.grant-links {
+  margin-bottom: 0.8rem;
+}
+
+.format-row-4 {
+  grid-template-columns: 1fr 1fr;
 }
 
 .hero {
@@ -1606,6 +1748,10 @@ textarea {
 }
 
 @media (max-width: 1280px) {
+  .facet-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .nav-toggle {
     display: inline-grid;
     place-items: center;
@@ -1617,7 +1763,8 @@ textarea {
     order: 2;
   }
 
-  .nav-social-item {
+  .nav-social-item,
+  .nav-more-item {
     display: list-item;
   }
 
@@ -1677,7 +1824,8 @@ textarea {
     order: 2;
   }
 
-  .nav-social-item {
+  .nav-social-item,
+  .nav-more-item {
     display: list-item;
   }
 
@@ -1712,12 +1860,19 @@ textarea {
   .cinema,
   .dossier-bios,
   .format-row,
+  .format-row-4,
   .wedding-options,
   .contact-layout,
   .disco-grid,
   .figures,
-  .channel-list {
+  .channel-list,
+  .line-layout {
     grid-template-columns: 1fr;
+  }
+
+  .facet-grid,
+  .compose-grid {
+    grid-template-columns: 1fr 1fr;
   }
 
   .channel:nth-child(odd),
@@ -1773,7 +1928,9 @@ textarea {
     height: 30px;
   }
 
-  .disco-grid {
+  .disco-grid,
+  .facet-grid,
+  .compose-grid {
     grid-template-columns: 1fr 1fr;
     gap: 1.2rem 0.8rem;
   }
@@ -1788,7 +1945,9 @@ textarea {
     display: none;
   }
 
-  .disco-grid {
+  .disco-grid,
+  .facet-grid,
+  .compose-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1904,6 +2063,12 @@ textarea {
   .disco-body p,
   .figure span,
   .ficha dd,
+  .facet-card p,
+  .compose-card p,
+  .line-panel p,
+  .grant-card p,
+  .grant-lines,
+  .facet-note,
   .site-footer {
     color: #333 !important;
   }
@@ -1912,11 +2077,15 @@ textarea {
   .release-stage,
   .dossier-bios,
   .format-row,
+  .format-row-4,
   .contact-layout,
   .disco-grid,
   .figures,
   .channel-list,
-  .ficha dl {
+  .ficha dl,
+  .facet-grid,
+  .compose-grid,
+  .line-layout {
     display: block;
   }
 
@@ -1932,9 +2101,15 @@ textarea {
   .format,
   .disco-card,
   .channel,
-  .ficha {
+  .ficha,
+  .facet-card,
+  .compose-card,
+  .line-panel,
+  .grant-card,
+  .wedding-card {
     break-inside: avoid;
     border-color: #d8cbb6 !important;
+    background: none !important;
   }
 
   .print-dossier-title {
