@@ -287,6 +287,15 @@ textarea {
   border-color: var(--burgundy);
 }
 
+.mbv-card .mbv-btn {
+  color: var(--burgundy);
+}
+
+.mbv-card .mbv-btn-gold,
+.mbv-card .mbv-btn-burgundy {
+  color: inherit;
+}
+
 .mbv-grid {
   display: grid;
   gap: 1rem;
