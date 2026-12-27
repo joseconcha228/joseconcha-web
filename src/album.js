@@ -148,6 +148,143 @@ const existingAlbums = [
   },
 ];
 
+const ARTIST_URL = "https://open.spotify.com/artist/1wSJoCZVV0dxXYnDJ26rXu";
+
+const genreEditions = [
+  {
+    id: "rock",
+    label: "Rock",
+    title: "Rock & Metal — Edición de colección",
+    playlistName: "Rock & Metal",
+    playlistUrl: "https://open.spotify.com/playlist/6OPyadOBsclDOYZbH3HMRa",
+    coverId: "creer",
+    note: "Temas de José en su lista Rock & Metal de Spotify, listos para encargar.",
+    tracks: [
+      "Creer en Ti - Rock Sinfónico",
+      "Enfermo de Amor - Metal Sinfónico",
+      "Como te Digo",
+      "Creer en Ti (Rock)",
+      "Calma",
+      "Enfermo de Amor",
+      "Enfermo De Amor - Sinfónico",
+      "Calma (pop metal)",
+      "Enfermo de Amor (Rock Medieval)",
+      "Enfermo de Amor (Opera)",
+      "Enfermo de Amor (Opera pop)",
+      "Enfermo de Amor (Classic pop)",
+      "Magia",
+    ],
+  },
+  {
+    id: "jazz",
+    label: "Jazz & Soul",
+    title: "Jazz & Soul — Edición de colección",
+    playlistName: "JAZZ & BLUES",
+    playlistUrl: "https://open.spotify.com/playlist/6BMiiengThssGa5FGsY8YY",
+    coverId: "si-supieras",
+    note: "Temas de José en su lista JAZZ & BLUES. La playlist también reúne clásicos del género; el álbum físico lleva su catálogo.",
+    tracks: [
+      "Silencio (JazzTrapp)",
+      "Puedo Creer en Ti (Jazz & Blues)",
+      "Como te Digo",
+      "Amargura -PoeHop",
+      "Locura de Amor",
+      "Amargura (Hip Soul)",
+      "Como te Digo (blues 1950)",
+      "Poema N1 Locura",
+      "Como Te Digo (balada rock)",
+      "Poema N2 Locura",
+      "Poema N6 Locura",
+      "Poema N5 Locura",
+      "Magia",
+      "Los Bienaventurados",
+      "Si Supieras (Jazz Soul)",
+    ],
+  },
+  {
+    id: "hiphop",
+    label: "Hip Hop",
+    title: "Hip Hop — Edición de colección",
+    playlistName: "Hip Hop y rap",
+    playlistUrl: "https://open.spotify.com/playlist/77tJVlE4IL5fr2EHy9ZLib",
+    coverId: "amargura",
+    note: "Temas de José en su lista Hip Hop y rap. La playlist también incluye referentes del género; el álbum físico lleva su catálogo.",
+    tracks: [
+      "Jesús el gran YoSoY",
+      "Odio",
+      "Amargura (Hip Hop)",
+      "Pienso en Ti (Latino)",
+      "Magia -Latin Pop",
+      "Odio (AntiPoema)",
+      "Amargura (Rap)",
+      "Amargura (AntiRap)",
+      "Amargura -Traap",
+      "Pienso en ti y me enamoro",
+      "Amargura (Hip Soul)",
+      "Pienso en Ti",
+      "Amargura (PopHop)",
+      "Magia (Traap)",
+      "Pienso en Ti - Salsa romántica",
+      "Magia (Latino)",
+      "Amargura",
+      "Magia",
+      "Los Bienaventurados",
+    ],
+  },
+  {
+    id: "romances",
+    label: "Romances / Poemas",
+    title: "Mis Romances · Poemas — Edición de colección",
+    playlistName: "POEMAS",
+    playlistUrl: "https://open.spotify.com/playlist/28BjapsS8largPYM8eo8Iw",
+    coverId: "enfermo",
+    note: "Edición tipo Mis Romances, armada con su lista POEMAS de Spotify.",
+    tracks: [
+      "Silencio (JazzTrapp)",
+      "Como te Digo",
+      "Poema N6 Locura",
+      "Magia (Traap)",
+      "Amargura (Hip Soul)",
+      "Creer en Ti",
+      "La noche calla",
+      "Amargura -PoeHop",
+      "Enfermo de Amor (Rock)",
+      "Odio (AntiPoema)",
+      "Pienso en Ti (Latino)",
+      "Puedo Creer en Ti (Jazz & Blues)",
+      "Puedo Creer en Ti -Rock Medieval",
+      "Como te Digo (blues 1950)",
+      "Poema N1 Locura",
+      "Odio",
+      "Magia",
+    ],
+  },
+  {
+    id: "espiritual",
+    label: "Espiritual",
+    title: "Espiritual — Edición de colección",
+    playlistName: "GospeL",
+    playlistUrl: "https://open.spotify.com/playlist/5MNCIJzCM4ADNlGLWQnyYr",
+    coverId: "bienaventurados",
+    note: "Parte de su lista GospeL y suma alabanzas del catálogo para una edición espiritual completa.",
+    tracks: [
+      "Mirame Sin Palabras",
+      "Si Supieras (Jazz Soul)",
+      "Magia",
+      "Los Bienaventurados",
+      "Jesús el gran YoSoY",
+      "Creer en Ti",
+      "Delante de ti",
+      "Delante de Ti",
+      "El Alma se Hace Piel",
+      "Ante tus ojos",
+      "Mírame Aquí",
+      "Fuego que Renueva",
+      "Puedo Creer en Ti (Jazz & Blues)",
+    ],
+  },
+];
+
 const formats = {
   digipack: { label: "CD Digipack + Libreto de Poemas", unit: 12900 },
   coleccion: { label: "Edición Coleccionista (CD + Poemario Impreso)", unit: 24900 },
@@ -158,10 +295,12 @@ const discounts = { 1: 0, 10: 0.08, 25: 0.12, 50: 0.18, 100: 0.25 };
 const priceNote = "Valor referencial estimado (CLP) — sujeto a cotización final de imprenta";
 
 const state = {
-  mode: "existente",
+  mode: "genero",
   existingId: "bienaventurados",
+  genreId: "rock",
+  genreSelected: [],
   title: "Poemas Musicalizados — Edición Especial",
-  coverId: "bienaventurados",
+  coverId: "creer",
   dedication: "",
   selected: ["bienaventurados", "yosoy", "puedo-creer", "cumbre"],
   format: "digipack",
@@ -194,6 +333,10 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;");
 }
 
+function currentGenre() {
+  return genreEditions.find((item) => item.id === state.genreId) || genreEditions[0];
+}
+
 function currentAlbum() {
   if (state.mode === "existente") {
     const album = existingAlbums.find((item) => item.id === state.existingId) || existingAlbums[0];
@@ -202,6 +345,16 @@ function currentAlbum() {
       cover: coverById(state.coverId || album.coverId),
       tracks: album.tracks,
       dedication: state.dedication.trim(),
+    };
+  }
+  if (state.mode === "genero") {
+    const edition = currentGenre();
+    return {
+      title: edition.title,
+      cover: coverById(state.coverId || edition.coverId),
+      tracks: state.genreSelected,
+      dedication: state.dedication.trim(),
+      genre: edition,
     };
   }
   return {
@@ -257,8 +410,61 @@ function sleeveMarkup(album) {
   `;
 }
 
+function renderGenreGrid() {
+  const grid = document.getElementById("album-genre-grid");
+  if (!grid) return;
+  grid.hidden = state.mode !== "genero";
+  grid.innerHTML = genreEditions
+    .map((edition) => {
+      const pressed = edition.id === state.genreId ? "true" : "false";
+      return `
+        <button class="genre-edition-card" type="button" data-genre-edition="${edition.id}" aria-pressed="${pressed}">
+          <p class="meta">${escapeHtml(edition.playlistName)}</p>
+          <strong>${escapeHtml(edition.label)}</strong>
+          <span>${edition.tracks.length} temas · listo para encargar</span>
+        </button>
+      `;
+    })
+    .join("");
+}
+
 function renderTracks() {
   if (!trackBox) return;
+  if (state.mode === "genero") {
+    const edition = currentGenre();
+    const extras = catalog.filter((item) => !edition.tracks.includes(item.title));
+    trackBox.innerHTML = `
+      <p class="meta">Tracklist de la edición ${escapeHtml(edition.label)}</p>
+      <div class="album-catalog">
+        ${edition.tracks
+          .map((track) => {
+            const checked = state.genreSelected.includes(track) ? "checked" : "";
+            return `
+              <label class="poem-toggle album-toggle">
+                <input type="checkbox" data-genre-track="${escapeHtml(track)}" ${checked} />
+                <span>${escapeHtml(track)}</span>
+              </label>
+            `;
+          })
+          .join("")}
+      </div>
+      <p class="meta">Sumar otra obra del catálogo</p>
+      <div class="album-catalog">
+        ${extras
+          .map((item) => {
+            const checked = state.genreSelected.includes(item.title) ? "checked" : "";
+            return `
+              <label class="poem-toggle album-toggle">
+                <input type="checkbox" data-genre-track="${escapeHtml(item.title)}" ${checked} />
+                <span>${escapeHtml(item.title)}</span>
+              </label>
+            `;
+          })
+          .join("")}
+      </div>
+    `;
+    return;
+  }
   if (state.mode === "existente") {
     const album = existingAlbums.find((item) => item.id === state.existingId) || existingAlbums[0];
     trackBox.innerHTML = `
@@ -376,6 +582,25 @@ function syncControls() {
   const custom = document.getElementById("album-custom-fields");
   if (existing) existing.hidden = state.mode !== "existente";
   if (custom) custom.hidden = state.mode !== "propio";
+  const genreNote = document.getElementById("album-genre-note");
+  const genreLinks = document.getElementById("album-genre-links");
+  const orderGenre = document.getElementById("order-genre-album");
+  if (genreNote) {
+    genreNote.hidden = state.mode !== "genero";
+    if (state.mode === "genero") genreNote.textContent = currentGenre().note;
+  }
+  if (genreLinks) {
+    genreLinks.hidden = state.mode !== "genero";
+    if (state.mode === "genero") {
+      const edition = currentGenre();
+      genreLinks.innerHTML = `
+        <a href="${edition.playlistUrl}" target="_blank" rel="noopener noreferrer">Escuchar ${escapeHtml(edition.playlistName)} en Spotify</a>
+        ·
+        <a href="${ARTIST_URL}" target="_blank" rel="noopener noreferrer">Perfil del artista</a>
+      `;
+    }
+  }
+  if (orderGenre) orderGenre.hidden = state.mode !== "genero";
   const title = document.getElementById("album-title");
   if (title && document.activeElement !== title) title.value = state.title;
   const dedication = document.getElementById("album-dedication");
@@ -392,10 +617,18 @@ function syncControls() {
 }
 
 function renderAll() {
+  renderGenreGrid();
   renderTracks();
   renderPrice();
   renderPreview();
   syncControls();
+}
+
+function applyGenre(id) {
+  const edition = genreEditions.find((item) => item.id === id) || genreEditions[0];
+  state.genreId = edition.id;
+  state.genreSelected = [...edition.tracks];
+  state.coverId = edition.coverId;
 }
 
 function setStatus(message) {
@@ -409,8 +642,16 @@ document.querySelectorAll("[data-album-mode]").forEach((button) => {
       const album = existingAlbums.find((item) => item.id === state.existingId) || existingAlbums[0];
       state.coverId = album.coverId;
     }
+    if (state.mode === "genero") applyGenre(state.genreId);
     renderAll();
   });
+});
+
+document.getElementById("album-genre-grid")?.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-genre-edition]");
+  if (!button) return;
+  applyGenre(button.dataset.genreEdition);
+  renderAll();
 });
 
 document.getElementById("album-existing-select")?.addEventListener("change", (event) => {
@@ -448,6 +689,14 @@ document.getElementById("album-cover-picker")?.addEventListener("click", (event)
 });
 
 trackBox?.addEventListener("change", (event) => {
+  const genreInput = event.target.closest("input[data-genre-track]");
+  if (genreInput) {
+    const track = genreInput.getAttribute("data-genre-track");
+    if (genreInput.checked && !state.genreSelected.includes(track)) state.genreSelected.push(track);
+    if (!genreInput.checked) state.genreSelected = state.genreSelected.filter((item) => item !== track);
+    renderAll();
+    return;
+  }
   const input = event.target.closest("input[data-track]");
   if (!input) return;
   if (input.checked && !state.selected.includes(input.dataset.track)) state.selected.push(input.dataset.track);
@@ -490,17 +739,20 @@ document.getElementById("print-album")?.addEventListener("click", () => {
   window.print();
 });
 
-document.getElementById("quote-album")?.addEventListener("click", () => {
+function albumOrderText(kind) {
   const album = currentAlbum();
-  if (!album.tracks.length) {
-    setStatus("Elige al menos una obra antes de cotizar la edición.");
-    return;
-  }
   const q = quote();
-  const text = [
-    "Hola José, quiero cotizar una edición física desde tu sitio.",
+  const edition = album.genre;
+  return [
+    kind === "encargar"
+      ? "Hola José, quiero encargar un álbum por WhatsApp desde tu sitio."
+      : "Hola José, quiero cotizar una edición física desde tu sitio.",
+    edition ? `Edición de género: ${edition.label}` : "",
     `Álbum: ${album.title}`,
     `Portada: ${album.cover.title}`,
+    edition ? `Lista Spotify: ${edition.playlistName}` : "",
+    edition ? edition.playlistUrl : "",
+    `Artista: ${ARTIST_URL}`,
     "Tracklist:",
     ...album.tracks.map((track, index) => `${index + 1}. ${track}`),
     album.dedication ? `Dedicatoria: ${album.dedication}` : "",
@@ -511,8 +763,26 @@ document.getElementById("quote-album")?.addEventListener("click", () => {
   ]
     .filter(Boolean)
     .join("\n");
-  window.open(`https://wa.me/56988300774?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+}
+
+document.getElementById("quote-album")?.addEventListener("click", () => {
+  const album = currentAlbum();
+  if (!album.tracks.length) {
+    setStatus("Elige al menos una obra antes de cotizar la edición.");
+    return;
+  }
+  window.open(`https://wa.me/56988300774?text=${encodeURIComponent(albumOrderText("cotizar"))}`, "_blank", "noopener,noreferrer");
   setStatus("Se abrió WhatsApp con el resumen de la cotización.");
+});
+
+document.getElementById("order-genre-album")?.addEventListener("click", () => {
+  const album = currentAlbum();
+  if (!album.tracks.length) {
+    setStatus("Elige al menos una obra antes de encargar el álbum.");
+    return;
+  }
+  window.open(`https://wa.me/56988300774?text=${encodeURIComponent(albumOrderText("encargar"))}`, "_blank", "noopener,noreferrer");
+  setStatus("Se abrió WhatsApp con el álbum, el tracklist y la dedicatoria.");
 });
 
 window.addEventListener("afterprint", () => {
@@ -533,4 +803,5 @@ if (coverPicker) {
     .join("");
 }
 
+applyGenre(state.genreId);
 renderAll();

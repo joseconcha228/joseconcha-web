@@ -192,6 +192,10 @@ function songUrl(work) {
   return work.spotify_url || work.hyperfollow_url || ARTIST_URL;
 }
 
+function shirtSongUrl(work) {
+  return work?.spotify_url || work?.hyperfollow_url || ARTIST_URL;
+}
+
 function qrTarget(work) {
   return work.hyperfollow_url || songUrl(work);
 }
@@ -631,12 +635,22 @@ const shareState = {
   mode: "extracto",
   format: "square",
   garment: "obsidiana",
+  size: "M",
+  placement: "frente",
+  seal: true,
+  songQr: true,
   photoSource: "cover",
   photoUrl: "",
   dedication: "",
   excerpt: "",
   phrase: "",
   textMode: "verso",
+};
+
+const sharePlacements = {
+  frente: "Frente",
+  espalda: "Espalda",
+  ambos: "Frente y espalda",
 };
 
 function setShareStatus(message) {
@@ -776,6 +790,120 @@ function drawGoldFrame(ctx, x, y, w, h) {
   ctx.strokeRect(x, y, w, h);
 }
 
+async function qrImageFor(url) {
+  const dataUrl = await QRCode.toDataURL(url, {
+    errorCorrectionLevel: "M",
+    margin: 1,
+    width: 280,
+    color: { dark: "#1a1612", light: "#f5f1e8" },
+  });
+  return loadShareImage(dataUrl);
+}
+
+function drawAuthorSeal(ctx, x, y, ivory, compact) {
+  const radius = compact ? 40 : 56;
+  ctx.save();
+  ctx.strokeStyle = "#d4af37";
+  ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(x, y, radius - 7, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.fillStyle = "#d4af37";
+  ctx.font = `500 ${compact ? 28 : 36}px Cinzel, serif`;
+  ctx.textAlign = "center";
+  ctx.fillText("JC", x, y + (compact ? 8 : 11));
+  ctx.font = `500 ${compact ? 20 : 24}px Cinzel, serif`;
+  ctx.fillStyle = ivory ? "#8a6a22" : "#e5c76b";
+  ctx.fillText("JOSÉ CONCHA", x, y + radius + 24);
+  ctx.font = `500 ${compact ? 16 : 18}px Cinzel, serif`;
+  ctx.fillText("EDICIÓN DE AUTOR", x, y + radius + 44);
+  ctx.restore();
+}
+
+function drawShirtShape(ctx, ox, oy, scale, ivory) {
+  ctx.save();
+  ctx.translate(ox, oy);
+  ctx.scale(scale, scale);
+  ctx.fillStyle = ivory ? "#f3efe6" : "#0c0c0e";
+  ctx.beginPath();
+  ctx.moveTo(110, 100);
+  ctx.lineTo(300, 0);
+  ctx.lineTo(440, 100);
+  ctx.lineTo(660, 100);
+  ctx.lineTo(860, 0);
+  ctx.lineTo(1050, 100);
+  ctx.lineTo(960, 340);
+  ctx.lineTo(860, 290);
+  ctx.lineTo(860, 1500);
+  ctx.lineTo(100, 1500);
+  ctx.lineTo(100, 290);
+  ctx.lineTo(0, 340);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = ivory ? "#d9d0c0" : "#2a2a30";
+  ctx.lineWidth = 6;
+  ctx.stroke();
+  ctx.restore();
+}
+
+async function drawPoleraMockup(ctx, w, h, image, work, ivory) {
+  const views =
+    shareState.placement === "ambos" ? ["frente", "espalda"] : [shareState.placement === "espalda" ? "espalda" : "frente"];
+  const pair = views.length > 1;
+  const scale = pair ? 0.7 : 0.96;
+  const shirtW = 1050 * scale;
+  const startX = pair ? (w - shirtW * 2 - 36) / 2 : (w - shirtW) / 2;
+  const top = pair ? 90 : 70;
+  const qr = shareState.songQr ? await qrImageFor(shirtSongUrl(work)) : null;
+
+  views.forEach((view, index) => {
+    const ox = startX + index * (shirtW + 40);
+    drawShirtShape(ctx, ox, top, scale, ivory);
+    const back = view === "espalda";
+    const art = (back ? 280 : 250) * (pair ? 0.92 : 1);
+    const artX = ox + (shirtW - art) / 2;
+    const artY = top + (back ? 250 : 280) * scale + (pair ? 20 : 40);
+    if (!back || shareState.placement === "espalda") {
+      ctx.drawImage(image, artX, artY, art, art);
+      drawGoldFrame(ctx, artX, artY, art, art);
+    }
+    ctx.textAlign = "center";
+    const textTop = !back || shareState.placement === "espalda" ? artY + art + 36 : top + 320 * scale;
+    const maxWidth = shirtW * 0.62;
+    ctx.font = `italic 500 ${pair ? 22 : 32}px 'Playfair Display', serif`;
+    const layout = layoutFeaturedLines(ctx, maxWidth, back ? (pair ? 8 : 10) : pair ? 4 : 6);
+    layout.lines.forEach((line, lineIndex) => {
+      const phraseLine = layout.phraseFrom >= 0 && lineIndex >= layout.phraseFrom;
+      ctx.fillStyle = phraseLine ? "#d4af37" : ivory ? "#1a1612" : "#f5f1e8";
+      ctx.fillText(line, ox + shirtW / 2, textTop + lineIndex * (pair ? 28 : 38));
+    });
+    if (shareState.seal) {
+      drawAuthorSeal(ctx, ox + shirtW * 0.30, top + 1188 * scale, ivory, pair);
+    }
+    if (qr) {
+      const qrSize = pair ? 92 : 128;
+      const qrX = ox + shirtW * 0.64;
+      const qrY = top + 1168 * scale;
+      ctx.fillStyle = "#f5f1e8";
+      ctx.fillRect(qrX - 6, qrY - 6, qrSize + 12, qrSize + 12);
+      ctx.strokeStyle = "#d4af37";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(qrX - 6, qrY - 6, qrSize + 12, qrSize + 12);
+      ctx.drawImage(qr, qrX, qrY, qrSize, qrSize);
+    }
+    ctx.fillStyle = "#d4af37";
+    ctx.font = "500 16px Cinzel, serif";
+    ctx.fillText(back ? "ESPALDA" : "FRENTE", ox + shirtW / 2, top + 1428 * scale);
+    ctx.fillStyle = ivory ? "#5c4a28" : "#c9c2b4";
+    ctx.font = "500 14px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText(`Talla ${shareState.size}`, ox + shirtW / 2, top + 1452 * scale);
+  });
+  ctx.textAlign = "left";
+}
+
 async function renderShareCanvas() {
   if (!shareCanvas || !shareState.work) return;
   await document.fonts.ready;
@@ -785,7 +913,7 @@ async function renderShareCanvas() {
   const story = shareState.mode === "extracto" && shareState.format === "story";
   const printSheet = shareState.mode !== "extracto";
   shareCanvas.width = story ? 1080 : printSheet ? 1600 : 1080;
-  shareCanvas.height = story ? 1920 : printSheet ? 2000 : 1080;
+  shareCanvas.height = story ? 1920 : shareState.mode === "polera" ? 1680 : printSheet ? 2000 : 1080;
   const w = shareCanvas.width;
   const h = shareCanvas.height;
 
@@ -845,29 +973,18 @@ async function renderShareCanvas() {
     return;
   }
 
-  if (shareState.mode === "polera" || shareState.mode === "vaso") {
+  if (shareState.mode === "polera") {
+    const ivory = shareState.garment === "marfil";
+    ctx.fillStyle = "#070709";
+    ctx.fillRect(0, 0, w, h);
+    await drawPoleraMockup(ctx, w, h, image, work, ivory);
+    return;
+  }
+
+  if (shareState.mode === "vaso") {
     const ivory = shareState.garment === "marfil";
     ctx.fillStyle = ivory ? "#f3efe6" : "#0c0c0e";
-    if (shareState.mode === "polera") {
-      ctx.beginPath();
-      ctx.moveTo(430, 280);
-      ctx.lineTo(620, 180);
-      ctx.lineTo(760, 280);
-      ctx.lineTo(980, 280);
-      ctx.lineTo(1180, 180);
-      ctx.lineTo(1370, 280);
-      ctx.lineTo(1280, 520);
-      ctx.lineTo(1180, 470);
-      ctx.lineTo(1180, 1680);
-      ctx.lineTo(420, 1680);
-      ctx.lineTo(420, 470);
-      ctx.lineTo(320, 520);
-      ctx.closePath();
-      ctx.fill();
-      ctx.strokeStyle = ivory ? "#d9d0c0" : "#2a2a30";
-      ctx.lineWidth = 6;
-      ctx.stroke();
-    } else {
+    {
       const mug = ivory ? "#f7f2e8" : "#16161a";
       ctx.strokeStyle = ivory ? "#cbb98a" : "#d4af37";
       ctx.lineWidth = 28;
@@ -958,6 +1075,19 @@ function syncShareChrome() {
   document.getElementById("share-photo-source-wrap").hidden = shareState.mode !== "cuadro";
   document.getElementById("share-photo-upload-wrap").hidden = !(shareState.mode === "cuadro" && shareState.photoSource === "upload");
   document.getElementById("share-dedication-wrap").hidden = shareState.mode !== "cuadro";
+  const polera = shareState.mode === "polera";
+  document.getElementById("share-size-wrap").hidden = !polera;
+  document.getElementById("share-placement-wrap").hidden = !polera;
+  document.getElementById("share-seal-wrap").hidden = !polera;
+  document.getElementById("share-qr-wrap").hidden = !polera;
+  const sizeSelect = document.getElementById("share-size");
+  if (sizeSelect) sizeSelect.value = shareState.size;
+  const placementSelect = document.getElementById("share-placement");
+  if (placementSelect) placementSelect.value = shareState.placement;
+  const sealInput = document.getElementById("share-seal");
+  if (sealInput) sealInput.checked = shareState.seal;
+  const qrInput = document.getElementById("share-song-qr");
+  if (qrInput) qrInput.checked = shareState.songQr;
   document.querySelectorAll("[data-share-mode]").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.getAttribute("data-share-mode") === shareState.mode));
   });
@@ -975,7 +1105,19 @@ function syncShareChrome() {
       `Álbum: ${shareState.work.album}`,
       `Pieza: ${piece}`,
       `Color: ${shareState.garment === "marfil" ? "marfil" : "negro obsidiana"}`,
-      `Extracto: ${featuredText()}`,
+      shareState.mode === "polera" ? `Talla: ${shareState.size}` : "",
+      shareState.mode === "polera" ? `Ubicación del estampado: ${sharePlacements[shareState.placement]}` : "",
+      shareState.mode === "polera"
+        ? shareState.seal
+          ? "Sello de autor: JC · JOSÉ CONCHA · Edición de autor"
+          : "Sello de autor: no"
+        : "",
+      shareState.mode === "polera"
+        ? shareState.songQr
+          ? `QR escaneable de la canción: sí · ${shirtSongUrl(shareState.work)}`
+          : "QR escaneable de la canción: no"
+        : "",
+      `Extracto / verso o frase: ${featuredText()}`,
       shareState.dedication ? `Dedicatoria: ${shareState.dedication}` : "",
       songUrl(shareState.work),
     ]
@@ -1073,6 +1215,30 @@ document.querySelectorAll("[data-share-text]").forEach((button) => {
 
 document.getElementById("share-garment-color")?.addEventListener("change", async (event) => {
   shareState.garment = event.target.value;
+  syncShareChrome();
+  await renderShareCanvas();
+});
+
+document.getElementById("share-size")?.addEventListener("change", async (event) => {
+  shareState.size = event.target.value;
+  syncShareChrome();
+  await renderShareCanvas();
+});
+
+document.getElementById("share-placement")?.addEventListener("change", async (event) => {
+  shareState.placement = event.target.value;
+  syncShareChrome();
+  await renderShareCanvas();
+});
+
+document.getElementById("share-seal")?.addEventListener("change", async (event) => {
+  shareState.seal = event.target.checked;
+  syncShareChrome();
+  await renderShareCanvas();
+});
+
+document.getElementById("share-song-qr")?.addEventListener("change", async (event) => {
+  shareState.songQr = event.target.checked;
   syncShareChrome();
   await renderShareCanvas();
 });
