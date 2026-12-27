@@ -514,9 +514,9 @@
             <p class="section-kicker">Poemario</p>
             <h2>Poemario &amp; libro para regalar</h2>
             <p class="section-lead">
-              Obras verificadas del catálogo de José Concha. Elige las piezas, escribe la dedicatoria
-              y arma un libro para imprimir o enviar. Las letras oficiales que aún no están en este
-              archivo se dejan como lienzo editable, para pegar el poema completo.
+              Letras oficiales del catálogo DistroKid de José Concha. Cada poema lleva el título
+              exacto de la canción, la letra completa y un código QR hacia todas las plataformas.
+              Elige las piezas, escribe la dedicatoria y arma un libro para imprimir o enviar.
             </p>
           </div>
 
@@ -528,6 +528,18 @@
           <div class="poem-layout">
             <div>
               <p class="meta">Catálogo para el libro</p>
+              <div class="poem-toolbar no-print">
+                <label class="poem-search-label">
+                  Buscar por título o álbum
+                  <input id="poem-search" type="search" placeholder="Amargura, Delante de ti, Locura…" />
+                </label>
+                <div class="filters poem-filters" role="group" aria-label="Vista del catálogo">
+                  <button class="filter-btn" type="button" data-poem-view="principal" aria-pressed="true">Poemas principales</button>
+                  <button class="filter-btn" type="button" data-poem-view="lyrics" aria-pressed="false">Versiones con letra</button>
+                  <button class="filter-btn" type="button" data-poem-view="all" aria-pressed="false">Catálogo completo</button>
+                </div>
+                <p class="poem-catalog-count" id="poem-catalog-count"></p>
+              </div>
               <div class="poem-catalog" id="poem-catalog"></div>
             </div>
             <div class="book-editor">

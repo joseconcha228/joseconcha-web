@@ -6,7 +6,7 @@ Sitio oficial y EPK en español de Chile para el cantautor cristiano, músico y 
 
 - Portada cinematográfica con el nombre artístico y acceso a Spotify y al dossier.
 - Biografía, lanzamiento *Los Bienaventurados* (2026), discografía curada y presentaciones en vivo.
-- Poemario para regalar: selección de obras verificadas, dedicatoria, enlace compartible y libro imprimible.
+- Poemario para regalar: letras oficiales de DistroKid, códigos QR escaneables hacia HyperFollow, dedicatoria, enlace compartible y libro imprimible.
 - Estudio de estampado para poleras y polerones con las portadas del catálogo, lámina imprimible y pedido por WhatsApp.
 - Álbum propio de poemas musicalizados: tracklist, carátula, valor referencial en CLP y cotización por WhatsApp.
 - Dossier oficial de prensa y contrataciones, con biografías copiables y versión imprimible.

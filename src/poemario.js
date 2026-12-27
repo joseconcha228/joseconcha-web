@@ -1,141 +1,46 @@
-const works = [
-  {
-    id: "bienaventurados",
-    title: "Los Bienaventurados",
-    kind: "Sencillo · 2026",
-    theme: "Fe, justicia, amor y verdad. El Sermón del Monte llevado a canción.",
-    links: [
-      { label: "Spotify", href: "https://open.spotify.com/album/0Ggtqqt2r6Gs9Tg6niEpyO" },
-      { label: "YouTube", href: "https://www.youtube.com/watch?v=6tuCtoZo9G4" },
-    ],
-  },
-  {
-    id: "yosoy",
-    title: "Jesús el gran YoSoY",
-    kind: "Sencillo · Artist Pick",
-    theme: "Hip-hop con propósito. El mismo ayer, hoy y por los siglos.",
-    links: [
-      { label: "Spotify", href: "https://open.spotify.com/album/4d9u3wsEpjYFNdfwCRj8M9" },
-      { label: "YouTube", href: "https://www.youtube.com/watch?v=BwpYK-2e7kE" },
-    ],
-  },
-  {
-    id: "puedo-creer",
-    title: "Puedo Creer en Ti",
-    kind: "Sencillo · Jazz & Blues · 2026",
-    theme: "Poema de fe en clave de jazz y blues.",
-    links: [
-      { label: "YouTube", href: "https://www.youtube.com/watch?v=xS7cp7wJbXE" },
-      { label: "Apple Music", href: "https://music.apple.com/cl/album/puedo-creer-en-ti-jazz-blues-single/1875728248" },
-    ],
-  },
-  {
-    id: "creer",
-    title: "Creer en Ti",
-    kind: "Álbum · poema",
-    theme: "Poema de fe y camino, del piano al rock sinfónico.",
-    links: [
-      { label: "Spotify", href: "https://open.spotify.com/album/7nBQUiUFNu9KZ8nBQh0qFb" },
-      { label: "YouTube", href: "https://www.youtube.com/watch?v=hZVA-OcRnzg" },
-    ],
-  },
-  {
-    id: "cumbre",
-    title: "De la Cumbre del Calvario",
-    kind: "Alabanza en vivo",
-    theme: "El registro más visto del canal principal.",
-    links: [{ label: "YouTube", href: "https://www.youtube.com/watch?v=9X9egZnFkJk" }],
-  },
-  {
-    id: "bondad",
-    title: "La Bondad de Dios",
-    kind: "Alabanza en vivo",
-    theme: "Alabanza con banda de bronces, publicada en el canal principal.",
-    links: [{ label: "YouTube", href: "https://www.youtube.com/watch?v=DjBG-xS_fB4" }],
-  },
-  {
-    id: "redimido",
-    title: "Redimido Soy por Él",
-    kind: "Alabanza en vivo",
-    theme: "Alabanza en vivo publicada en el canal oficial.",
-    links: [{ label: "YouTube", href: "https://www.youtube.com/watch?v=kmUv7eaDjrs" }],
-  },
-  {
-    id: "gratitud",
-    title: "Una Nueva Gratitud",
-    kind: "Alabanza en vivo",
-    theme: "Registro en el anexo Ríos de Chile, publicado en el canal oficial.",
-    links: [{ label: "YouTube", href: "https://www.youtube.com/watch?v=GNZFfxdbxGw" }],
-  },
-  {
-    id: "si-tu-me-tocas",
-    title: "Si Tú Me Tocas",
-    kind: "Alabanza en vivo · VEVO",
-    theme: "Coro Imp. Lord Cochrane, 5 de abril de 2026.",
-    links: [{ label: "YouTube", href: "https://www.youtube.com/watch?v=m9zEoeaHQW8" }],
-  },
-  {
-    id: "enfermo",
-    title: "Enfermo De Amor",
-    kind: "Álbum · poema",
-    theme: "Poema de amor llevado a distintas orillas sonoras.",
-    links: [
-      { label: "Spotify", href: "https://open.spotify.com/album/1LQujixYndxj3mgiapg4Sj" },
-      { label: "YouTube", href: "https://www.youtube.com/watch?v=crGKIEiYMtU" },
-    ],
-  },
-  {
-    id: "josefa",
-    title: "Josefa Isabel",
-    kind: "Álbum · poema",
-    theme: "Hay amores que no se explican, se sienten.",
-    links: [
-      { label: "Spotify", href: "https://open.spotify.com/album/0MfKZJVFIK9W7mtX93095W" },
-      { label: "YouTube", href: "https://www.youtube.com/watch?v=5XPxlph5Be8" },
-    ],
-  },
-  {
-    id: "locura-amor",
-    title: "Locura de Amor",
-    kind: "Poema musicalizado",
-    theme: "Poema de jazz, soul, blues y rock.",
-    links: [
-      { label: "Spotify", href: "https://open.spotify.com/album/6tAx90CyAJNJvpFRiVYtck" },
-      { label: "YouTube", href: "https://www.youtube.com/watch?v=f0NzU52Hj0w" },
-    ],
-  },
-  {
-    id: "si-supieras",
-    title: "Si Supieras",
-    kind: "EP · poema",
-    theme: "Un poema también se puede tocar.",
-    links: [
-      { label: "Apple Music", href: "https://music.apple.com/cl/album/si-supieras-ep/1876864432" },
-      { label: "YouTube", href: "https://www.youtube.com/watch?v=fXPyGRvcvsI" },
-    ],
-  },
-  {
-    id: "alma-piel",
-    title: "El Alma se Hace Piel",
-    kind: "Sencillo · poema",
-    theme: "Sencillo de 2026, disponible en plataformas digitales.",
-    links: [
-      { label: "Apple Music", href: "https://music.apple.com/cl/album/el-alma-se-hace-piel-single/1876529053" },
-      { label: "YouTube", href: "https://www.youtube.com/watch?v=BD3nuOHxG1I" },
-    ],
-  },
-];
+import QRCode from "qrcode";
+import catalogData from "./distrokid-catalog.json";
 
-const canvasLabel =
-  "Lienzo editable. Este texto no es la letra oficial publicada. José o quien regala el libro puede pegar o escribir aquí el poema o la letra completa.";
+const LYRIC_PENDING = "Letra próximamente";
 
-function defaultCanvas(work) {
-  return `${work.theme}\n\n${canvasLabel}`;
+const works = catalogData.tracks.map((track, index) => {
+  const lyric =
+    track.lyric_id === null || track.lyric_id === undefined
+      ? null
+      : catalogData.lyrics[track.lyric_id] ?? null;
+  return {
+    id: `dk-${index}`,
+    index,
+    title: track.title,
+    album: track.album,
+    hyperfollow_url: track.hyperfollow_url,
+    spotify_url: track.spotify_url,
+    lyric_id: track.lyric_id,
+    lyric,
+    hasLyric: Boolean(lyric),
+  };
+});
+
+const principalIds = new Set();
+const seenLyrics = new Set();
+for (const work of works) {
+  if (!work.hasLyric) {
+    principalIds.add(work.id);
+    continue;
+  }
+  if (!seenLyrics.has(work.lyric_id)) {
+    seenLyrics.add(work.lyric_id);
+    principalIds.add(work.id);
+  }
+}
+
+function defaultLyric(work) {
+  return work.hasLyric ? work.lyric : LYRIC_PENDING;
 }
 
 const state = {
-  selected: new Set(["bienaventurados", "yosoy", "cumbre"]),
-  texts: Object.fromEntries(works.map((work) => [work.id, defaultCanvas(work)])),
+  selected: new Set(["dk-0", "dk-8", "dk-66"]),
+  texts: Object.fromEntries(works.map((work) => [work.id, defaultLyric(work)])),
   title: "",
   recipient: "",
   sender: "",
@@ -143,6 +48,8 @@ const state = {
   tone: "Poético",
   dedication: "",
   giftView: false,
+  catalogView: "principal",
+  query: "",
 };
 
 const catalog = document.getElementById("poem-catalog");
@@ -156,6 +63,10 @@ const senderInput = document.getElementById("book-sender");
 const occasionInput = document.getElementById("book-occasion");
 const toneInput = document.getElementById("book-tone");
 const dedicationInput = document.getElementById("book-dedication");
+const searchInput = document.getElementById("poem-search");
+const catalogCount = document.getElementById("poem-catalog-count");
+
+const qrCache = new Map();
 
 function workById(id) {
   return works.find((work) => work.id === id);
@@ -178,24 +89,84 @@ function setStatus(message) {
   if (status) status.textContent = message;
 }
 
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function lyricHtml(text) {
+  return escapeHtml(text).replaceAll("\n", "<br />");
+}
+
+function normalize(value) {
+  return String(value)
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase();
+}
+
+function visibleCatalogWorks() {
+  const query = normalize(state.query.trim());
+  return works.filter((work) => {
+    if (state.catalogView === "principal" && !principalIds.has(work.id)) return false;
+    if (state.catalogView === "lyrics" && !work.hasLyric) return false;
+    if (!query) return true;
+    return normalize(`${work.title} ${work.album}`).includes(query);
+  });
+}
+
+function qrMarkup(work) {
+  const svg = qrCache.get(work.hyperfollow_url) || "";
+  return `
+    <figure class="poem-qr" data-qr-url="${escapeHtml(work.hyperfollow_url)}">
+      ${svg}
+      <figcaption>Escanea para escuchar</figcaption>
+    </figure>
+  `;
+}
+
+function listenLinks(work) {
+  return `
+    <div class="poem-listen-links">
+      <a href="${escapeHtml(work.hyperfollow_url)}" target="_blank" rel="noopener noreferrer">Escuchar en todas las plataformas</a>
+      <a class="poem-spotify" href="${escapeHtml(work.spotify_url)}" target="_blank" rel="noopener noreferrer">Spotify</a>
+    </div>
+  `;
+}
+
 function renderCatalog() {
   if (!catalog) return;
-  catalog.innerHTML = works
+  const visible = visibleCatalogWorks();
+  if (catalogCount) {
+    const lyricCount = works.filter((work) => work.hasLyric).length;
+    catalogCount.textContent =
+      state.catalogView === "principal"
+        ? `${visible.length} temas: 36 poemas principales y 2 con letra próximamente · ${lyricCount} versiones con letra en el catálogo completo`
+        : `${visible.length} de ${state.catalogView === "lyrics" ? lyricCount : works.length} temas`;
+  }
+  if (!visible.length) {
+    catalog.innerHTML = `<p class="section-lead">No hay poemas que coincidan con esa búsqueda.</p>`;
+    return;
+  }
+  catalog.innerHTML = visible
     .map((work) => {
       const checked = state.selected.has(work.id) ? "checked" : "";
-      const links = work.links
-        .map(
-          (link) =>
-            `<a href="${link.href}" target="_blank" rel="noopener noreferrer">${link.label}</a>`
-        )
-        .join("");
+      const lyricBlock = work.hasLyric
+        ? `<p class="poem-lyric">${lyricHtml(work.lyric)}</p>`
+        : `<p class="poem-pending">${LYRIC_PENDING}</p>`;
       return `
-        <article class="poem-entry">
-          <div>
-            <p class="meta">${work.kind}</p>
-            <h3>${work.title}</h3>
-            <p>${work.theme}</p>
-            <div class="disco-links">${links}</div>
+        <article class="poem-entry" data-work-id="${work.id}">
+          <div class="poem-copy">
+            <p class="meta">${escapeHtml(work.album)}</p>
+            <h3>${escapeHtml(work.title)}</h3>
+            ${lyricBlock}
+            <div class="poem-listen">
+              ${qrMarkup(work)}
+              ${listenLinks(work)}
+            </div>
           </div>
           <label class="poem-toggle">
             <input type="checkbox" data-work="${work.id}" ${checked} />
@@ -218,34 +189,38 @@ function renderEditor() {
     .map(
       (work) => `
         <label class="poem-edit">
-          <span>${work.title}</span>
-          <textarea data-text="${work.id}" rows="6">${escapeHtml(state.texts[work.id] || defaultCanvas(work))}</textarea>
+          <span>${escapeHtml(work.title)}</span>
+          <textarea data-text="${work.id}" rows="8">${escapeHtml(state.texts[work.id] || defaultLyric(work))}</textarea>
         </label>
       `
     )
     .join("");
 }
 
-function escapeHtml(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
-}
-
-function bookMarkup(forPrint) {
+function bookMarkup() {
   const chosen = selectedWorks();
+  const dedication = state.dedication.trim();
   const pages = chosen
     .map((work) => {
-      const links = work.links
-        .map((link) => `${link.label}: ${link.href}`)
-        .join(" · ");
+      const text = state.texts[work.id] || defaultLyric(work);
+      const lyricClass = work.hasLyric || text !== LYRIC_PENDING ? "book-verse" : "book-verse poem-pending";
       return `
         <article class="book-page">
-          <p class="meta">${work.kind}</p>
-          <h3>${work.title}</h3>
-          <p class="book-verse">${escapeHtml(state.texts[work.id] || defaultCanvas(work)).replaceAll("\n", "<br />")}</p>
-          <p class="book-links">${links}</p>
+          <p class="meta">${escapeHtml(work.album)}</p>
+          <h3>${escapeHtml(work.title)}</h3>
+          ${
+            dedication
+              ? `<p class="book-page-dedication">${escapeHtml(dedication).replaceAll("\n", "<br />")}</p>`
+              : ""
+          }
+          <p class="${lyricClass}">${lyricHtml(text)}</p>
+          <div class="book-listen">
+            ${qrMarkup(work)}
+            <p class="book-links">
+              <a href="${escapeHtml(work.hyperfollow_url)}">${escapeHtml(work.hyperfollow_url)}</a><br />
+              Spotify: ${escapeHtml(work.spotify_url)}
+            </p>
+          </div>
         </article>
       `;
     })
@@ -266,12 +241,11 @@ function bookMarkup(forPrint) {
       <p class="book-verse">${escapeHtml(state.dedication || "Escribe o genera una dedicatoria para esta ocasión.").replaceAll("\n", "<br />")}</p>
     </article>
     ${pages || `<article class="book-page"><p>Selecciona obras para completar el libro.</p></article>`}
-    ${forPrint ? "" : ""}
   `;
 }
 
 function renderBook() {
-  const markup = bookMarkup(false);
+  const markup = bookMarkup();
   if (bookPreview) bookPreview.innerHTML = markup;
   if (bookPrint) bookPrint.innerHTML = markup;
   const gift = document.getElementById("gift-book");
@@ -297,6 +271,7 @@ function syncFields() {
     dedicationInput.value = state.dedication;
   }
   if (titleInput && document.activeElement !== titleInput) titleInput.value = state.title;
+  if (searchInput && document.activeElement !== searchInput) searchInput.value = state.query;
 }
 
 function renderAll() {
@@ -352,7 +327,7 @@ function shareUrl() {
   if (state.dedication) params.set("dedicatoria", state.dedication);
   selectedWorks().forEach((work) => {
     const text = state.texts[work.id];
-    if (text && text !== defaultCanvas(work)) params.set(`t_${work.id}`, text);
+    if (text && text !== defaultLyric(work)) params.set(`t_${work.id}`, text);
   });
   const url = new URL(window.location.href);
   url.hash = `poemario?${params.toString()}`;
@@ -380,6 +355,22 @@ function readSharedBook() {
   });
   state.giftView = true;
   return true;
+}
+
+async function buildQrCache() {
+  const urls = [...new Set(works.map((work) => work.hyperfollow_url))];
+  await Promise.all(
+    urls.map(async (url) => {
+      const svg = await QRCode.toString(url, {
+        type: "svg",
+        errorCorrectionLevel: "M",
+        margin: 1,
+        color: { dark: "#000000", light: "#ffffff" },
+        width: 256,
+      });
+      qrCache.set(url, svg);
+    })
+  );
 }
 
 catalog?.addEventListener("change", (event) => {
@@ -413,6 +404,21 @@ bindField(senderInput, "sender");
 bindField(occasionInput, "occasion");
 bindField(toneInput, "tone");
 bindField(dedicationInput, "dedication");
+
+searchInput?.addEventListener("input", () => {
+  state.query = searchInput.value;
+  renderCatalog();
+});
+
+document.querySelectorAll("[data-poem-view]").forEach((button) => {
+  button.addEventListener("click", () => {
+    state.catalogView = button.getAttribute("data-poem-view") || "principal";
+    document.querySelectorAll("[data-poem-view]").forEach((item) => {
+      item.setAttribute("aria-pressed", String(item === button));
+    });
+    renderCatalog();
+  });
+});
 
 document.getElementById("dedication-assist")?.addEventListener("click", () => {
   state.dedication = dedicationText();
@@ -450,7 +456,9 @@ document.getElementById("preview-book")?.addEventListener("click", () => {
   document.getElementById("gift-book")?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
-document.getElementById("print-book")?.addEventListener("click", () => {
+document.getElementById("print-book")?.addEventListener("click", async () => {
+  if (!qrCache.size) await buildQrCache();
+  renderBook();
   document.body.dataset.print = "book";
   window.print();
 });
@@ -465,11 +473,21 @@ window.addEventListener("afterprint", () => {
   if (document.body.dataset.print === "book") delete document.body.dataset.print;
 });
 
-if (readSharedBook()) {
-  renderAll();
-  requestAnimationFrame(() => {
-    document.getElementById("poemario")?.scrollIntoView({ block: "start" });
-  });
-} else {
-  renderAll();
+async function startPoemario() {
+  try {
+    await buildQrCache();
+  } catch (error) {
+    setStatus("No se pudieron generar los códigos QR. Recarga la página e inténtalo de nuevo.");
+    console.error(error);
+  }
+  if (readSharedBook()) {
+    renderAll();
+    requestAnimationFrame(() => {
+      document.getElementById("poemario")?.scrollIntoView({ block: "start" });
+    });
+  } else {
+    renderAll();
+  }
 }
+
+startPoemario();
