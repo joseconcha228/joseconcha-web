@@ -133,6 +133,7 @@ document.querySelectorAll("[data-facet]").forEach((tab) => {
     const targetId = facetTargets[name];
     const target = targetId ? document.getElementById(targetId) : null;
     markFacet(name);
+    if (targetId) history.replaceState(null, "", `#${targetId}`);
     target?.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 });
@@ -279,7 +280,8 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
 const sectionLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
 const sections = sectionLinks
   .map((link) => document.querySelector(link.getAttribute("href")))
-  .filter(Boolean);
+  .filter(Boolean)
+  .sort((a, b) => a.offsetTop - b.offsetTop);
 
 function markCurrent() {
   const y = window.scrollY + 120;
