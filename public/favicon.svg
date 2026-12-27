@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="José Concha">
+  <rect width="64" height="64" fill="#070709"/>
+  <rect x="4" y="4" width="56" height="56" fill="none" stroke="#D4AF37" stroke-width="1"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#E5C76B">JC</text>
+</svg>
